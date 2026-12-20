@@ -50,6 +50,12 @@ If port 8080 is busy, use `./musical_chairs --web --port 9090`.
 | Race condition | `claim_without_locks()` |
 | Producer and consumer | `events.c`: player threads write, the web server reads |
 | Signals | `signalfd()` in `server.c` for a clean Ctrl+C |
+| Monitor Pattern | One lock protects all the shared game state. | Keeps shared game data synchronized. |
+| Timed Wait | The music lasts 4–7 seconds but can be cut short by the Stop button. | Allows the emcee to wait for a limited time. |
+| Signals | `signalfd()` in `server.c` | Ctrl+C is handled cleanly, and all threads are joined before exit. |
+| Thread-per-Connection | Each browser request gets its own thread. | Handles multiple browser requests independently. |
+| `/proc` Filesystem | The web page shows the kernel's own view of the threads. | Displays information about running threads. |
+| Thread-Safe Randomness | `rand_r()` with a per-player seed and `getrandom()`. | Avoids shared random state and improves thread safety. |
 
 ## Files
 
