@@ -10,9 +10,9 @@ Musical Chairs played by real Linux threads. Every player is a POSIX thread, eve
 
 | Name | Registration no. |
 | --- | --- |
-| MEMBER 1 | REG NO |
-| MEMBER 2 | REG NO |
-| MEMBER 3 | REG NO |
+| Syeda Dania Ali | 2024624 |
+| Tehreem Khan | 2024637 |
+| Zainab Awais | 2024672 |
 
 ## Run it
 
