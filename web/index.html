@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musical Chairs - OS Project</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪑</text></svg>">
+</head>
+<body>
+<header>
+  <h1>Musical Chairs</h1>
+  <p id="mode-tag" hidden></p>
+  <div class="tools">
+    <button id="sound" class="small" aria-pressed="true">Sound on</button>
+    <button id="reset" class="small" hidden>New game</button>
+  </div>
+</header>
+
+<main>
+  <section id="arena" aria-label="Game arena">
+    <div id="bunting" aria-hidden="true"></div>
+    <div id="bench" aria-hidden="true"><span>Cheering bench</span></div>
+    <div id="rug" aria-hidden="true"></div>
+    <div id="radio" aria-hidden="true">
+      <svg viewBox="0 0 110 90"><path d="M78 22 96 4" class="ln"/><circle cx="97" cy="4" r="4" fill="#FF5C8A" class="ln"/>
+        <rect x="5" y="22" width="100" height="62" rx="16" fill="#FFD65A" class="ln"/><circle cx="34" cy="55" r="19" fill="#fff" class="ln"/><circle cx="34" cy="55" r="8" fill="#FF9EBB" class="ln"/>
+        <circle cx="70" cy="50" r="4" fill="#43307A"/><circle cx="90" cy="50" r="4" fill="#43307A"/><path d="M74 60q6 7 12 0" fill="none" class="ln"/></svg>
+      <i>♪</i><i>♫</i><i>♪</i>
+    </div>
+    <div id="stage"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <div id="lobby" class="sheet">
+      <h2>Who is playing?</h2>
+      <div class="count">
+        <button id="less" aria-label="One player fewer">−</button>
+        <output id="n">5</output><span id="n-text">players, 4 chairs</span>
+        <button id="more" aria-label="One player more">+</button>
+      </div>
+      <div id="cast"></div>
+      <p class="hint">Tap an animal to pick your favourite. You can change the names.</p>
+      <div class="modes" role="radiogroup" aria-label="Game mode">
+        <label><input type="radio" name="mode" value="0" checked><b>With locks</b><span>A semaphore and mutexes keep the game fair</span></label>
+        <label><input type="radio" name="mode" value="1"><b>Without locks</b><span>Watch the race condition ruin the game</span></label>
+      </div>
+      <div class="go">
+        <label class="slow"><input type="checkbox" id="slow"> Slow motion</label>
+        <button id="start" class="big">Start the game</button>
+      </div>
+    </div>
+
+    <div id="result" class="sheet" hidden></div>
+    <div id="offline" class="sheet" hidden><h2>The C program is not running</h2><p>Start it in the terminal, and this page will connect again:</p><code>make web</code></div>
+
+    <div id="narrator">
+      <p id="say" aria-live="polite"></p>
+      <button id="stop" class="big" hidden>Stop the music!</button>
+    </div>
+  </section>
+
+  <aside aria-label="What the operating system is doing">
+    <section id="jar">
+      <h2>Chair tickets <small id="jar-code">sem_t free_chairs</small></h2>
+      <div class="row"><output id="sem">–</output><div id="tickets"></div></div>
+    </section>
+    <section id="threads">
+      <h2>Threads <small id="pid"></small></h2>
+      <div id="thread-list"><p class="empty">Each player becomes a real Linux thread when the game starts.</p></div>
+    </section>
+    <section id="log">
+      <h2>Function calls</h2>
+      <ol id="calls"></ol>
+    </section>
+  </aside>
+</main>
+<script src="/animals.js"></script>
+<script src="/sound.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
